@@ -369,7 +369,7 @@
   function addBotMessage(text, extra) {
     window.SwastikGifEngine.playSound("receive.wav");
     const saved = appendAndRender(Object.assign({ sender: "bot", text: text }, extra || {}));
-    if (text && !(extra && extra.suppressChoices)) renderDefaultChoices();
+    if (text && !(extra && extra.suppressChoices) && !window.SwastikFeatures.isModeActive()) renderDefaultChoices();
     return saved;
   }
 
