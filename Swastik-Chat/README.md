@@ -42,3 +42,6 @@ Type `/sudo swastik` in the chat composer to unlock Developer Mode commands:
 - `/reset` — Reset meters, history, and progress
 - `/status` — Inspect internal state & collection counters
 - `/secret` — Unlock a secret vault joke and ultra-rare GIF
+
+
+Standalone build: generated automatically by GitHub Actions at `build/final.html`.
