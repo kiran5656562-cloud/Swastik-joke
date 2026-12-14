@@ -87,7 +87,18 @@
     const mood = getCurrentMood(state);
     const intentBucket = replies[intent] || replies.random || {};
     const pool = intentBucket[mood] || intentBucket.normal || ["Look, I heard you. Now brace yourself for a joke."];
-    return pool[Math.floor(Math.random() * pool.length)];
+    const reply = pool[Math.floor(Math.random() * pool.length)];
+    const playfulTags = [
+      " Anyway, I'm blaming you if this conversation gets weird. 😭",
+      " Don't look at me like that. The chaos was already here.",
+      " I had a normal reply ready, but I dropped it. 💀",
+      " Your turn. Choose your next adventure wisely... or don't.",
+      " I'm not saying that was iconic, but the imaginary audience is clapping.",
+      " Hold on, I need to consult my highly unqualified committee of pigeons."
+    ];
+    return Math.random() < 0.7
+      ? reply + playfulTags[Math.floor(Math.random() * playfulTags.length)]
+      : reply;
   }
 
   function maybeGetMemoryRevenge(state) {
