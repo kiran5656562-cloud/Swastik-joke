@@ -368,7 +368,50 @@
 
   function addBotMessage(text, extra) {
     window.SwastikGifEngine.playSound("receive.wav");
-    return appendAndRender(Object.assign({ sender: "bot", text: text }, extra || {}));
+    const saved = appendAndRender(Object.assign({ sender: "bot", text: text }, extra || {}));
+    if (text && !(extra && extra.suppressChoices)) renderDefaultChoices();
+    return saved;
+  }
+
+  // Every Swastik text reply gets fresh tap-to-reply options.
+  // The normal message box remains fully usable; options are an extra way to chat.
+  function renderDefaultChoices() {
+    const options = [
+      {
+        label: "😂 Keep the chaos going",
+        reply: [
+          "Obviously. I have several more terrible ideas and absolutely no supervision.",
+          "Say less. My last brain cell just put on a tiny helmet.",
+          "Excellent choice. The nonsense department is now fully operational."
+        ]
+      },
+      {
+        label: "🔥 Roast me. I can take it",
+        roast: true
+      },
+      {
+        label: "🎭 Hit me with a ridiculous joke",
+        joke: true
+      }
+    ];
+
+    renderChoices(options.map(function (option) {
+      return {
+        label: option.label,
+        onSelect: function () {
+          if (option.joke) {
+            deliverInteractiveJoke();
+            return;
+          }
+          if (option.roast) {
+            addBotMessage(window.SwastikDialogue.generateRoast());
+            return;
+          }
+          const replies = option.reply;
+          addBotMessage(replies[Math.floor(Math.random() * replies.length)]);
+        }
+      };
+    }));
   }
 
   function addGuestMessage(guest, text) {
